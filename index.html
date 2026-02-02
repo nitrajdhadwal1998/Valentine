@@ -126,6 +126,19 @@
       from { transform: scale(.96); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
+    .heart {
+  position: fixed;
+  bottom: -20px;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
   </style>
 </head>
 
@@ -171,7 +184,7 @@
             fill="#ff7aa2"/>
     </svg>
 
-    <h1>Mahi❤️ will you be my valentine?</h1>
+    <h1>Mahima will you be my valentine?</h1>
 
     <section class="button-zone" id="zone">
       <button id="yesBtn">Yes</button>
@@ -181,14 +194,9 @@
     <!-- HINT -->
     <div class="hint" id="hint">“No” seems to be bit shy 😈</div>
 
-    <section class="result" id="result">
-      <h2>YAY! 🎉</h2>
-      <img
-        class="fireworks"
-        src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif"
-        alt="Fireworks"
-      />
-    </section>
+<section class="result" id="result">
+  <h2>YAY! 💖</h2>
+</section>
   </main>
 
   <script>
@@ -290,13 +298,36 @@
     noBtn.addEventListener("click", e => e.preventDefault());
 
     /* ---------- YES CLICK ---------- */
-    yesBtn.addEventListener("click", () => {
-      zone.style.display = "none";
-      hint.style.display = "none";     // HIDE THE HINT
-      result.style.display = "block";
-      resizeConfettiCanvas();
-      fullScreenConfetti();
-    });
+yesBtn.addEventListener("click", () => {
+  zone.style.display = "none";
+  hint.style.display = "none";     
+  result.style.display = "block";
+  resizeConfettiCanvas();
+  fullScreenConfetti();
+
+  startHearts();   // ❤️ floating hearts
+});
+
+    function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  const emojis = ["❤️","💖","💕","💘"];
+  heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = 18 + Math.random() * 26 + "px";
+  heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+function startHearts() {
+  setInterval(createHeart, 250);
+}
+
   </script>
 </body>
 </html>
