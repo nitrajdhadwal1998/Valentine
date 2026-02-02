@@ -184,7 +184,7 @@
             fill="#ff7aa2"/>
     </svg>
 
-    <h1>Mahima will you be my valentine?</h1>
+<h1 id="question">Mahi❤️ will you be my valentine?</h1>
 
     <section class="button-zone" id="zone">
       <button id="yesBtn">Yes</button>
@@ -196,10 +196,16 @@
 
 <section class="result" id="result">
   <h2>YAY! 💖</h2>
+  <img
+      class="fireworks"
+      src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnp1eG5iY3VwczZvZ2Y3dWNlc3QwNjhzYXliZHM3azNnYzdrZ2k3MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif"
+      alt="Fireworks"
+  />
 </section>
   </main>
 
   <script>
+    const question = document.getElementById("question");
     const zone = document.getElementById("zone");
     const yesBtn = document.getElementById("yesBtn");
     const noBtn = document.getElementById("noBtn");
@@ -299,6 +305,7 @@
 
     /* ---------- YES CLICK ---------- */
 yesBtn.addEventListener("click", () => {
+  question.style.display = "none";
   zone.style.display = "none";
   hint.style.display = "none";     
   result.style.display = "block";
